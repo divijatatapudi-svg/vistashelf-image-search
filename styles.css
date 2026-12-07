@@ -273,6 +273,14 @@ h1 span {
   background: #f2f5ee;
 }
 
+.category-chip[data-category] {
+  cursor: pointer;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
 .collection {
   padding: 0 0 78px;
 }
@@ -409,6 +417,50 @@ h3 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 24px;
+}
+
+.result-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(37, 54, 43, 0.04);
+}
+
+.result-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.result-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: block;
+  object-fit: cover;
+  background: #edf0e8;
+}
+
+.result-card-caption {
+  margin: 0;
+  padding: 13px 14px 14px;
+}
+
+.result-card-title {
+  display: block;
+  color: var(--brand);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.result-card-meta {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
 }
 
 .site-footer {

@@ -36,24 +36,26 @@
       <section class="search-section" id="search" aria-label="Search inspiration">
         <div class="search-panel">
           <label for="searchInput">What are you looking for?</label>
-          <div class="search-row">
-            <input
-              id="searchInput"
-              name="search"
-              type="search"
-              placeholder="Try “quiet coastal mornings”"
-              autocomplete="off"
-            >
-            <button id="searchButton" type="button">Search</button>
-          </div>
+          <form id="searchForm">
+            <div class="search-row">
+              <input
+                id="searchInput"
+                name="search"
+                type="search"
+                placeholder="Try “quiet coastal mornings”"
+                autocomplete="off"
+              >
+              <button id="searchButton" type="submit">Search</button>
+            </div>
+          </form>
           <div class="suggestions">
             <span class="suggestions-label">A place to start</span>
             <ul class="category-list" aria-label="Suggested categories">
-              <li><span class="category-chip"><span aria-hidden="true">✳</span> Nature</span></li>
-              <li><span class="category-chip"><span aria-hidden="true">⌂</span> Architecture</span></li>
-              <li><span class="category-chip"><span aria-hidden="true">↗</span> Travel</span></li>
-              <li><span class="category-chip"><span aria-hidden="true">✿</span> Animals</span></li>
-              <li><span class="category-chip"><span aria-hidden="true">◌</span> Abstract</span></li>
+              <li><span class="category-chip" data-category="Nature" role="button" tabindex="0"><span aria-hidden="true">✳</span> Nature</span></li>
+              <li><span class="category-chip" data-category="Architecture" role="button" tabindex="0"><span aria-hidden="true">⌂</span> Architecture</span></li>
+              <li><span class="category-chip" data-category="Travel" role="button" tabindex="0"><span aria-hidden="true">↗</span> Travel</span></li>
+              <li><span class="category-chip" data-category="Animals" role="button" tabindex="0"><span aria-hidden="true">✿</span> Animals</span></li>
+              <li><span class="category-chip" data-category="Abstract" role="button" tabindex="0"><span aria-hidden="true">◌</span> Abstract</span></li>
             </ul>
           </div>
         </div>
@@ -68,7 +70,7 @@
           <p class="result-placeholder">Your results will appear here</p>
         </div>
 
-        <div class="empty-state">
+        <div class="empty-state" id="emptyState">
           <div class="empty-art" aria-hidden="true">
             <span class="art-card art-card-back"></span>
             <span class="art-card art-card-middle"></span>
