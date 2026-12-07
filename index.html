@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="VistaShelf is a thoughtful starting point for finding your next visual inspiration."
+    >
+    <title>VistaShelf — Find your next visual inspiration</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="VistaShelf home">
+        <span class="wordmark-mark" aria-hidden="true">v</span>
+        <span>VistaShelf</span>
+      </a>
+      <p class="header-tagline">Find your next visual inspiration.<br>Search the world, one image at a time.</p>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#search">Explore</a>
+        <a href="#about">Our approach</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" id="about" aria-labelledby="intro-title">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>A little room for wonder</p>
+        <h1 id="intro-title">Find your next<br><span>visual inspiration.</span></h1>
+        <p class="intro-copy">
+          Search the world, one image at a time. Follow a thought, find a new
+          perspective, and gather the things that make you look twice.
+        </p>
+      </section>
+
+      <section class="search-section" id="search" aria-label="Search inspiration">
+        <div class="search-panel">
+          <label for="searchInput">What are you looking for?</label>
+          <div class="search-row">
+            <input
+              id="searchInput"
+              name="search"
+              type="search"
+              placeholder="Try “quiet coastal mornings”"
+              autocomplete="off"
+            >
+            <button id="searchButton" type="button">Search</button>
+          </div>
+          <div class="suggestions">
+            <span class="suggestions-label">A place to start</span>
+            <ul class="category-list" aria-label="Suggested categories">
+              <li><span class="category-chip"><span aria-hidden="true">✳</span> Nature</span></li>
+              <li><span class="category-chip"><span aria-hidden="true">⌂</span> Architecture</span></li>
+              <li><span class="category-chip"><span aria-hidden="true">↗</span> Travel</span></li>
+              <li><span class="category-chip"><span aria-hidden="true">✿</span> Animals</span></li>
+              <li><span class="category-chip"><span aria-hidden="true">◌</span> Abstract</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="collection" aria-label="Your image collection">
+        <div class="collection-heading">
+          <div>
+            <p class="eyebrow">The collection</p>
+            <h2>A fresh perspective, every time.</h2>
+          </div>
+          <p class="result-placeholder">Your results will appear here</p>
+        </div>
+
+        <div class="empty-state">
+          <div class="empty-art" aria-hidden="true">
+            <span class="art-card art-card-back"></span>
+            <span class="art-card art-card-middle"></span>
+            <span class="art-card art-card-front"><span></span></span>
+            <span class="art-spark art-spark-one">✳</span>
+            <span class="art-spark art-spark-two">✦</span>
+          </div>
+          <h3>Your visual collection starts here.</h3>
+          <p>Search for a place, a feeling, or a passing thought to see what you find.</p>
+        </div>
+
+        <div id="results"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-wordmark">VistaShelf</span>
+      <span>Made for curious eyes.</span>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
