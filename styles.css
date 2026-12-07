@@ -217,6 +217,12 @@ h1 span {
   transform: translateY(-1px);
 }
 
+.search-row button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
+}
+
 .search-row button:focus-visible,
 .site-nav a:focus-visible,
 .wordmark:focus-visible {
@@ -426,6 +432,18 @@ h3 {
   border-radius: 12px;
   background: var(--surface);
   box-shadow: 0 8px 24px rgba(37, 54, 43, 0.04);
+  animation: card-fade-in 360ms ease-out both;
+}
+
+@keyframes card-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .result-card-link {
@@ -611,5 +629,11 @@ img {
     flex-basis: 78px;
     min-width: 78px;
     padding: 0 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-card {
+    animation: none;
   }
 }

@@ -3,7 +3,24 @@ const searchInput = document.getElementById("searchInput");
 const results = document.getElementById("results");
 const resultPlaceholder = document.querySelector(".result-placeholder");
 const emptyState = document.getElementById("emptyState");
+const emptyStateTitle = document.getElementById("emptyStateTitle");
+const emptyStateMessage = document.getElementById("emptyStateMessage");
+const searchButton = document.getElementById("searchButton");
 const categoryChips = document.querySelectorAll("[data-category]");
+let isSearching = false;
+let activeSearchQuery = "";
+
+function showStateMessage(title, message) {
+  emptyStateTitle.textContent = title;
+  emptyStateMessage.textContent = message;
+  emptyState.hidden = false;
+}
+
+function resetStateMessage() {
+  emptyStateTitle.textContent = "Your visual collection starts here.";
+  emptyStateMessage.textContent =
+    "Search for a place, a feeling, or a passing thought to see what you find.";
+}
 
 function stripMarkup(value) {
   if (!value) {
@@ -25,22 +42,30 @@ async function searchImages(rawQuery) {
     return;
   }
 
+  if (isSearching && activeSearchQuery === query) {
+    return;
+  }
+
+  isSearching = true;
+  activeSearchQuery = query;
+  searchButton.disabled = true;
   results.innerHTML = "";
   emptyState.hidden = true;
-  resultPlaceholder.textContent = "Searching...";
-
-  const encodedQuery = encodeURIComponent(query);
-  const requestUrl =
-    "https://commons.wikimedia.org/w/api.php?" +
-    "action=query&generator=search&gsrsearch=" +
-    encodedQuery +
-    "&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640&format=json&origin=*";
+  resetStateMessage();
+  resultPlaceholder.textContent = "Searching for images...";
 
   try {
+    const encodedQuery = encodeURIComponent(query);
+    const requestUrl =
+      "https://commons.wikimedia.org/w/api.php?" +
+      "action=query&generator=search&gsrsearch=" +
+      encodedQuery +
+      "&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640&format=json&origin=*";
+
     const response = await fetch(requestUrl);
 
     if (!response.ok) {
-      throw new Error("Wikimedia Commons returned " + response.status);
+      throw new Error("Wikimedia Commons request failed");
     }
 
     const data = await response.json();
@@ -119,7 +144,10 @@ async function searchImages(rawQuery) {
     });
 
     if (renderedCount === 0) {
-      emptyState.hidden = false;
+      showStateMessage(
+        "No results found.",
+        "Try another search."
+      );
       resultPlaceholder.textContent = 'No results for "' + query + '"';
       return;
     }
@@ -130,9 +158,15 @@ async function searchImages(rawQuery) {
       ' for "' + query + '"';
   } catch (error) {
     results.innerHTML = "";
-    emptyState.hidden = false;
-    resultPlaceholder.textContent = "Search failed. Please try again.";
-    console.error(error);
+    showStateMessage(
+      "Something went wrong.",
+      "Please try again."
+    );
+    resultPlaceholder.textContent = "Something went wrong. Please try again.";
+  } finally {
+    isSearching = false;
+    activeSearchQuery = "";
+    searchButton.disabled = false;
   }
 }
 

@@ -1,3 +1,9 @@
 # VistaShelf
 
-VistaShelf is a static starting point for an image-search app that will help people find visual inspiration from around the world. The forest-green and warm-cream palette creates a calm, editorial canvas, with terracotta for a warm accent. Category chips offer approachable search ideas, while the empty-state message explains how a future collection will begin. Open `index.html` in a browser to test the responsive interface locally; Part 1 does not perform searches or load images.
+VistaShelf searches Wikimedia Commons for image inspiration and presents responsive cards with file titles, creator and licence details. The interface keeps its forest-green, warm-cream and terracotta palette and provides loading, no-results and friendly error states.
+
+No API key or build tools are required. Run `python -m http.server 8000` from the project folder and open `http://localhost:8000` to test locally.
+
+Repository: https://github.com/divijatatapudi-svg/vistashelf-image-search
+
+Live site: https://divijatatapudi-svg.github.io/vistashelf-image-search/
